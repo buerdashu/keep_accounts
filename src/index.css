@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    font-family:
+      Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      sans-serif;
+    color: #1f2937;
+    background: #f7f8f5;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .bottom-liquid-nav {
+    position: fixed;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 12px;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    min-height: 72px;
+    padding: 7px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.56);
+    border-radius: 28px;
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.42)),
+      rgba(248, 250, 252, 0.58);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      inset 0 -18px 34px rgba(15, 124, 104, 0.08),
+      0 18px 48px rgba(15, 23, 42, 0.18);
+    backdrop-filter: blur(24px) saturate(1.8);
+    -webkit-backdrop-filter: blur(24px) saturate(1.8);
+    transform: translateZ(0);
+    contain: layout paint;
+  }
+
+  .bottom-liquid-nav::before {
+    position: absolute;
+    inset: 1px;
+    pointer-events: none;
+    content: "";
+    border-radius: 27px;
+    background:
+      radial-gradient(circle at 18% 0%, rgba(255, 255, 255, 0.95), transparent 32%),
+      radial-gradient(circle at 84% 100%, rgba(21, 154, 127, 0.18), transparent 36%);
+  }
+
+  .bottom-liquid-item {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    min-width: 0;
+    height: 58px;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    border-radius: 22px;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    transform: translateZ(0);
+    will-change: transform;
+    transition:
+      color 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .bottom-liquid-item::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    content: "";
+    border-radius: 22px;
+    opacity: 0;
+    background:
+      linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(216, 243, 235, 0.64)),
+      rgba(255, 255, 255, 0.38);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      inset 0 -10px 20px rgba(21, 154, 127, 0.1),
+      0 8px 18px rgba(15, 124, 104, 0.12);
+    transform: scale(0.92);
+    will-change: opacity, transform;
+    transition:
+      opacity 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .bottom-liquid-item:active {
+    transform: translateZ(0) scale(0.96);
+  }
+
+  .bottom-liquid-icon {
+    display: flex;
+    width: 26px;
+    height: 24px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .bottom-liquid-item-active {
+    color: #0f7c68;
+  }
+
+  .bottom-liquid-item-active::before {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .bottom-liquid-item-active .bottom-liquid-icon {
+    background: rgba(21, 154, 127, 0.12);
+    transform: translateY(-1px);
+  }
+
+  .bottom-liquid-fab {
+    position: fixed;
+    right: 18px;
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 88px);
+    z-index: 30;
+    display: flex;
+    width: 58px;
+    height: 58px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.62);
+    border-radius: 999px;
+    color: #ffffff;
+    background:
+      radial-gradient(circle at 30% 16%, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.16) 26%, transparent 42%),
+      linear-gradient(145deg, rgba(21, 154, 127, 0.92), rgba(15, 124, 104, 0.82));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.58),
+      inset 0 -16px 26px rgba(3, 64, 54, 0.22),
+      0 18px 38px rgba(15, 124, 104, 0.34);
+    backdrop-filter: blur(18px) saturate(1.6);
+    -webkit-backdrop-filter: blur(18px) saturate(1.6);
+    transition:
+      transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    transform: translateZ(0);
+    will-change: transform;
+  }
+
+  .bottom-liquid-fab:active {
+    transform: translateZ(0) scale(0.94);
+    opacity: 0.92;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bottom-liquid-item,
+    .bottom-liquid-item::before,
+    .bottom-liquid-icon,
+    .bottom-liquid-fab {
+      transition: none;
+    }
+  }
+}

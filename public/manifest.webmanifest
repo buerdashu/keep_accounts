@@ -1,0 +1,33 @@
+{
+  "name": "Keep Accounts",
+  "short_name": "记账",
+  "description": "移动优先的日常记账应用",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f8f5",
+  "theme_color": "#0f7c68",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "记一笔",
+      "short_name": "记账",
+      "url": "/transactions?new=1",
+      "description": "快速新增一条账目"
+    },
+    {
+      "name": "查看预算",
+      "short_name": "预算",
+      "url": "/budgets",
+      "description": "查看本月预算使用情况"
+    }
+  ]
+}
