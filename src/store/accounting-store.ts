@@ -406,28 +406,30 @@ export const useAccountingStore = create<AccountingState>()(
     {
       name: 'keep_accounts_accounting',
       version: 3,
-      migrate: (persistedState) => {
+      migrate: (persistedState, version) => {
         const state = persistedState as Partial<AccountingState>
-        const shouldConvertMoney = !state.budgets || state.budgets.some((budget) => budget.limitAmount < 10000)
+        // v3 switched money fields from yuan to integer cents. Do not infer
+        // this from amount magnitude — small cent values would be multiplied again.
+        const needsYuanToCents = version < 3
 
         return {
           ...state,
           accounts:
-            shouldConvertMoney && state.accounts
+            needsYuanToCents && state.accounts
               ? state.accounts.map((account) => ({
                   ...account,
                   openingBalance: Math.round(account.openingBalance * 100),
                 }))
               : state.accounts,
           budgets:
-            shouldConvertMoney && state.budgets
+            needsYuanToCents && state.budgets
               ? state.budgets.map((budget) => ({
                   ...budget,
                   limitAmount: Math.round(budget.limitAmount * 100),
                 }))
-              : state.budgets ?? initialBudgets,
+              : (state.budgets ?? initialBudgets),
           transactions:
-            shouldConvertMoney && state.transactions
+            needsYuanToCents && state.transactions
               ? state.transactions.map((transaction) => ({
                   ...transaction,
                   amount: Math.round(transaction.amount * 100),
